@@ -1,0 +1,11 @@
+Liwa Connect – Connecting People, Preserving Heritage, Empowering Communities
+
+Liwa Connect is a bilingual digital platform concept designed to connect visitors with local communities in the Al Dhafra region of the UAE.
+
+The project addresses the limited visibility of local businesses and the difficulty visitors may face when discovering authentic cultural experiences.
+
+The proposed platform brings together an interactive discovery experience, Emirati heritage content, a local marketplace concept, community-hosted experiences, and an interest-based travel recommendation feature in Arabic and English. It also proposes Liwa Community Rewards, a points programme intended to encourage visitors to support participating local businesses and cultural activities.
+
+The current prototype demonstrates the bilingual interface, service categories, sample recommendations, and illustrative rewards experience. It is a front-end demonstration and does not yet provide live bookings, payments, AI services, verified listings, or real reward points.
+
+Liwa Connect aims to empower local entrepreneurs, strengthen community engagement, help preserve Emirati heritage, and encourage sustainable, community-driven tourism in Liwa and Al Dhafra.

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liwa Connect | Discover Liwa</title>
+<style>
+:root{--sand:#eadfc9;--beige:#f7f3eb;--green:#263c32;--gold:#b58a57;--ink:#242820}
+*{box-sizing:border-box}body{margin:0;background:var(--beige);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--green);color:white;padding:22px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:0}
+.brand{font-weight:800;letter-spacing:2px;font-size:1.2rem}.brand small{display:block;font-weight:400;letter-spacing:.5px;font-size:.72rem;color:#e9d8b8}
+button{border:0;border-radius:999px;padding:10px 16px;cursor:pointer;font-weight:700;background:var(--gold);color:#fff}
+button.secondary{background:#fff;color:var(--green);border:1px solid #d8cbb5}
+main{max-width:1050px;margin:auto;padding:24px 18px 60px}
+.hero{background:linear-gradient(110deg,rgba(22,39,31,.92),rgba(22,39,31,.45)),linear-gradient(135deg,#b58a57,#e7d6b5);color:white;padding:46px 30px;border-radius:24px;min-height:250px;display:flex;flex-direction:column;justify-content:center}
+.eyebrow{color:#f1d7a9;font-weight:800;letter-spacing:2px;font-size:.78rem}.hero h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.05;margin:10px 0}.hero p{max-width:600px;color:#f4eee4}
+h2{color:var(--green);margin:30px 0 14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:white;border:1px solid #e3d8c6;border-radius:18px;padding:18px;box-shadow:0 5px 18px #2b24100b}
+.card .emoji{font-size:2rem}.card h3{color:var(--green);margin:8px 0 4px}.muted{color:#6b6b60;font-size:.92rem}
+.pill{display:inline-block;background:#f1e8d9;color:#57452f;padding:5px 10px;border-radius:999px;font-size:.75rem;font-weight:700}
+.panel{background:#fff;border:1px solid #e3d8c6;border-radius:18px;padding:20px;margin-top:16px}
+input,select{padding:12px;border:1px solid #d8cbb5;border-radius:10px;width:100%;font:inherit;margin:6px 0 12px}
+footer{text-align:center;color:#777;font-size:.85rem;padding:25px}
+#notice{margin-top:12px;color:var(--green);font-weight:700;min-height:24px}
+[dir=rtl] body{text-align:right}
+@media(max-width:600px){header{padding:16px}.hero{padding:32px 22px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">LIWA CONNECT <small>COMMUNITY • CULTURE • DISCOVERY</small></div>
+  <button class="secondary" id="langBtn" onclick="toggleLang()">العربية</button>
+</header>
+<main>
+<section class="hero">
+  <div class="eyebrow" id="eyebrow">WELCOME TO AL DHAFRA</div>
+  <h1 id="heroTitle">Discover Liwa.<br>Connect with its People.</h1>
+  <p id="heroText">Explore authentic heritage, discover local businesses, and enjoy meaningful experiences with the community.</p>
+  <div><button onclick="showNotice('Explore Liwa') " id="exploreBtn">Explore Liwa</button> <button class="secondary" onclick="showNotice('Local experiences')" id="experienceBtn">Find experiences</button></div>
+</section>
+
+<h2 id="servicesTitle">Discover what Liwa offers</h2>
+<section class="grid">
+  <article class="card"><div class="emoji">🧭</div><h3 id="c1t">Explore Liwa</h3><p class="muted" id="c1p">Find heritage attractions and points of interest on one map.</p><button class="secondary" onclick="showNotice('Interactive map demo')">View</button></article>
+  <article class="card"><div class="emoji">🏛️</div><h3 id="c2t">Heritage & Culture</h3><p class="muted" id="c2p">Discover stories, traditions, and cultural activities.</p><button class="secondary" onclick="showNotice('Heritage section demo')">Discover</button></article>
+  <article class="card"><div class="emoji">🛍️</div><h3 id="c3t">Local Marketplace</h3><p class="muted" id="c3p">Explore products and services from local entrepreneurs.</p><button class="secondary" onclick="showNotice('Marketplace demo')">Browse</button></article>
+  <article class="card"><div class="emoji">🤝</div><h3 id="c4t">Community Experiences</h3><p class="muted" id="c4p">Connect with local hosts and discover authentic experiences.</p><button class="secondary" onclick="showNotice('Experiences demo')">Explore</button></article>
+</section>
+
+<section class="panel">
+  <span class="pill">AI TRAVEL ASSISTANT</span>
+  <h2 id="aiTitle">Your Liwa guide</h2>
+  <p class="muted" id="aiText">Tell us what interests you and get a sample recommendation.</p>
+  <label id="interestLabel" for="interest">What are you interested in?</label>
+  <select id="interest"><option value="heritage">Heritage and culture</option><option value="family">Family-friendly activities</option><option value="local">Local products and businesses</option></select>
+  <button onclick="recommend()" id="recommendBtn">Get recommendation</button>
+  <div id="recommendation" class="muted" aria-live="polite"></div>
+</section>
+
+<section class="panel">
+  <span class="pill">LIWA COMMUNITY REWARDS</span>
+  <h2 id="rewardsTitle">Every local choice makes a difference</h2>
+  <p id="rewardsText">A proposed points programme rewards visitors for supporting participating local businesses and cultural experiences.</p>
+  <div class="grid">
+    <div><strong id="pointsLabel">Demo points balance</strong><div style="font-size:2rem;color:var(--gold);font-weight:800">120 pts</div><p class="muted" id="pointsNote">Illustrative balance for prototype demonstration only.</p></div>
+    <div><strong id="howLabel">How it works</strong><p class="muted" id="howText">Support a participating local business, collect points, and redeem eligible rewards.</p></div>
+  </div>
+</section>
+
+<section class="panel">
+  <h2 id="joinTitle">Join the Liwa community</h2>
+  <p class="muted" id="joinText">This demonstration form shows the proposed sign-up flow. It does not submit or store personal information.</p>
+  <label id="nameLabel" for="name">Name</label><input id="name" placeholder="Your name">
+  <label id="roleLabel" for="role">I am a</label>
+  <select id="role"><option>Visitor</option><option>Local business owner</option><option>Community member</option></select>
+  <button onclick="showNotice('Demo only — no information was submitted.')" id="joinBtn">Preview sign-up</button>
+  <div id="notice" aria-live="polite"></div>
+</section>
+</main>
+<footer id="footerText">Liwa Connect • Concept prototype for hackathon demonstration. Sample content; not a live booking or rewards service.</footer>
+<script>
+let lang='en';
+function showNotice(msg){document.getElementById('notice').textContent=msg+' — demo interaction only.'}
+function recommend(){
+ const v=document.getElementById('interest').value;
+ const en={heritage:'Explore a heritage-focused itinerary and learn about local traditions.',family:'Look for family-friendly outdoor and cultural activities.',local:'Discover participating local shops and products.'};
+ const ar={heritage:'استكشف برنامجاً للتعرف على التراث والعادات المحلية.',family:'اكتشف أنشطة ثقافية وخارجية مناسبة للعائلات.',local:'تعرّف على المتاجر والمنتجات المحلية المشاركة.'};
+ document.getElementById('recommendation').textContent=lang==='en'?en[v]:ar[v];
+}
+function toggleLang(){
+ lang=lang==='en'?'ar':'en';document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+ const t={
+ en:{btn:'العربية',eyebrow:'WELCOME TO AL DHAFRA',hero:'Discover Liwa.<br>Connect with its People.',heroText:'Explore authentic heritage, discover local businesses, and enjoy meaningful experiences with the community.',explore:'Explore Liwa',experience:'Find experiences',services:'Discover what Liwa offers',c1t:'Explore Liwa',c1p:'Find heritage attractions and points of interest on one map.',c2t:'Heritage & Culture',c2p:'Discover stories, traditions, and cultural activities.',c3t:'Local Marketplace',c3p:'Explore products and services from local entrepreneurs.',c4t:'Community Experiences',c4p:'Connect with local hosts and discover authentic experiences.',ai:'Your Liwa guide',aiText:'Tell us what interests you and get a sample recommendation.',interest:'What are you interested in?',recommend:'Get recommendation',rewards:'Every local choice makes a difference',rewardsText:'A proposed points programme rewards visitors for supporting participating local businesses and cultural experiences.',points:'Demo points balance',pointsNote:'Illustrative balance for prototype demonstration only.',how:'How it works',howText:'Support a participating local business, collect points, and redeem eligible rewards.',join:'Join the Liwa community',joinText:'This demonstration form shows the proposed sign-up flow. It does not submit or store personal information.',name:'Name',role:'I am a',joinBtn:'Preview sign-up',footer:'Liwa Connect • Concept prototype for hackathon demonstration. Sample content; not a live booking or rewards service.'},
+ ar:{btn:'English',eyebrow:'مرحباً بك في الظفرة',hero:'اكتشف ليوا.<br>وتواصل مع أهلها.',heroText:'اكتشف التراث الأصيل والمشاريع المحلية والتجارب المجتمعية المميزة.',explore:'استكشف ليوا',experience:'اكتشف التجارب',services:'اكتشف ما تقدمه ليوا',c1t:'استكشف ليوا',c1p:'اكتشف المواقع التراثية والمعالم على خريطة واحدة.',c2t:'التراث والثقافة',c2p:'تعرّف على القصص والعادات والأنشطة الثقافية.',c3t:'السوق المحلي',c3p:'اكتشف منتجات وخدمات رواد الأعمال المحليين.',c4t:'تجارب مجتمعية',c4p:'تواصل مع المضيفين المحليين واكتشف تجارب أصيلة.',ai:'مرشدك في ليوا',aiText:'اختر اهتماماتك للحصول على اقتراح تجريبي.',interest:'ما الذي يهمك؟',recommend:'احصل على اقتراح',rewards:'كل اختيار محلي يصنع فرقاً',rewardsText:'نظام نقاط مقترح يكافئ الزوار عند دعم المشاريع المحلية والتجارب الثقافية المشاركة.',points:'رصيد نقاط تجريبي',pointsNote:'رصيد توضيحي لغرض عرض النموذج فقط.',how:'كيف يعمل؟',howText:'ادعم مشروعاً محلياً مشاركاً، واجمع النقاط واستبدلها بمكافآت مؤهلة.',join:'انضم إلى مجتمع ليوا',joinText:'يوضح هذا النموذج التجريبي خطوات التسجيل المقترحة. لا يتم إرسال أو حفظ أي معلومات شخصية.',name:'الاسم',role:'أنا',joinBtn:'معاينة التسجيل',footer:'ليوا كونكت • نموذج مفاهيمي للهاكاثون. محتوى تجريبي وليس خدمة حجز أو مكافآت فعلية.'}
+ };
+ const x=t[lang];document.getElementById('langBtn').textContent=x.btn;document.getElementById('eyebrow').textContent=x.eyebrow;document.getElementById('heroTitle').innerHTML=x.hero;document.getElementById('heroText').textContent=x.heroText;document.getElementById('exploreBtn').textContent=x.explore;document.getElementById('experienceBtn').textContent=x.experience;document.getElementById('servicesTitle').textContent=x.services;
+ ['c1t','c1p','c2t','c2p','c3t','c3p','c4t','c4p'].forEach(k=>document.getElementById(k).textContent=x[k]);
+ document.getElementById('aiTitle').textContent=x.ai;document.getElementById('aiText').textContent=x.aiText;document.getElementById('interestLabel').textContent=x.interest;document.getElementById('recommendBtn').textContent=x.recommend;document.getElementById('recommendation').textContent='';
+ document.getElementById('rewardsTitle').textContent=x.rewards;document.getElementById('rewardsText').textContent=x.rewardsText;document.getElementById('pointsLabel').textContent=x.points;document.getElementById('pointsNote').textContent=x.pointsNote;document.getElementById('howLabel').textContent=x.how;document.getElementById('howText').textContent=x.howText;
+ document.getElementById('joinTitle').textContent=x.join;document.getElementById('joinText').textContent=x.joinText;document.getElementById('nameLabel').textContent=x.name;document.getElementById('roleLabel').textContent=x.role;document.getElementById('joinBtn').textContent=x.joinBtn;document.getElementById('footerText').textContent=x.footer;
+}
+</script>
+</body></html>
